@@ -20,7 +20,7 @@ public class AppointmentController {
     } // TODO: POST /appointments and GET /appointments/{id}. @GetMapping("/customers/{id}/appointments") public List<ServiceAppointment> customer(@PathVariable Long id){return s.byCustomer(id);} @GetMapping("/vehicles/{id}/appointments") public List<ServiceAppointment> vehicle(@PathVariable Long id){return s.byVehicle(id);} @GetMapping("/customers/{id}/appointments/total") public BigDecimal total(@PathVariable Long id){return s.totalForCustomer(id);}
 
     @PostMapping("/appointments")
-    public ResponseEntity<AppointmentItem> createAppointment(@RequestBody AppointmentRequest request){
+    public ResponseEntity<ServiceAppointment> createAppointment(@RequestBody AppointmentRequest request){
         return ResponseEntity.ok(s.createAppointment(request));
     }
  }

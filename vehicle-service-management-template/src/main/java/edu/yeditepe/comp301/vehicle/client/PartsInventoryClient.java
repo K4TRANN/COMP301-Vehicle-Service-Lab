@@ -1,6 +1,8 @@
 package edu.yeditepe.comp301.vehicle.client;
 
+import edu.yeditepe.comp301.vehicle.dto.AvailabilityResponse;
 import edu.yeditepe.comp301.vehicle.dto.PartResponse;
+import jakarta.servlet.http.Part;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.client.RestClient;
@@ -16,10 +18,18 @@ public class PartsInventoryClient {
 
     } // TODO: synchronous getPart(id) and checkAvailability(id, quantity) calls. public record PartResponse(Long id,String partName,BigDecimal unitPrice,int availableQuantity){} public record AvailabilityResponse(Long partId,int requestedQuantity,int availableQuantity,boolean available){} }
 
-    public PartResponse getPart(id){
-        client.get()
+    public PartResponse getPart(Long id){
+        return client.get()
                 .uri("/api/parts/{id}")
                 .retrieve()
-                .body()
+                .body(PartResponse.class);
     }
+
+    public AvailabilityResponse getAvailability(Long id, int quantity){
+        return client.get()
+                .uri("/api/parts/{id}")
+                .retrieve()
+                .body(AvailabilityResponse.class);
+    }
+
 }
