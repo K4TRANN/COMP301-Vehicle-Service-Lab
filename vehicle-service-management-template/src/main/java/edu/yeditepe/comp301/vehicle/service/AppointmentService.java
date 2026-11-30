@@ -76,4 +76,29 @@ public class AppointmentService {
 
     }
 
+    public ServiceAppointment getAppointment(Long id) {
+        return appointments.findById(id)
+                .orElseThrow(() -> new IllegalStateException("Appointment not found: " + id));
+    }
+
+    public List<ServiceAppointment> byCustomer(Long id) {
+        if (!customers.existsById(id)) {
+            throw new IllegalStateException("Customer not found: " + id);
+        }
+        return appointments.findByCustomerIdJpql(id);
+    }
+
+    public List<ServiceAppointment> byVehicle(Long id) {
+        if (!vehicles.existsById(id)) {
+            throw new IllegalStateException("Vehicle not found: " + id);
+        }
+        return appointments.findByVehicleOrdered(id);
+    }
+
+    public BigDecimal totalForCustomer(Long id) {
+        if (!customers.existsById(id)) {
+            throw new IllegalStateException("Customer not found: " + id);
+        }
+        return appointments.totalByCustomer(id);
+    }
 }
