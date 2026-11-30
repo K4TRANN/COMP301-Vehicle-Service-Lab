@@ -1,0 +1,40 @@
+package edu.yeditepe.comp301.vehicle.service;
+
+import edu.yeditepe.comp301.vehicle.client.PartsInventoryClient;
+import edu.yeditepe.comp301.vehicle.dto.AppointmentRequest;
+import edu.yeditepe.comp301.vehicle.entity.*;
+import edu.yeditepe.comp301.vehicle.repository.*;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+
+import java.math.*;
+import java.util.*;
+
+@Service
+public class AppointmentService {
+    private final CustomerRepository customers;
+    private final VehicleRepository vehicles;
+    private final ServiceAppointmentRepository appointments;
+    private final PartsInventoryClient inventory;
+
+    public AppointmentService(CustomerRepository c, VehicleRepository v, ServiceAppointmentRepository a, PartsInventoryClient i) {
+        customers = c;
+        vehicles = v;
+        appointments = a;
+        inventory = i;
+    }// TODO: create/retrieve appointment, validate customer/vehicle ownership, check every part remotely, calculate server-side totals and persist only if all stock checks pass. public List<ServiceAppointment> byCustomer(Long id){return appointments.findByCustomerIdJpql(id);} public List<ServiceAppointment> byVehicle(Long id){return appointments.findByVehicleOrdered(id);} public BigDecimal totalForCustomer(Long id){return appointments.totalByCustomer(id);}
+
+    @Transactional
+    public AppointmentItem createAppointment(AppointmentRequest request) {
+        Customer customer = customers.findById(request.customerId()).orElseThrow(() -> new IllegalArgumentException("No customer"));
+        Vehicle vehicle = vehicles.findById(request.vehicleId()).orElseThrow(() -> new IllegalArgumentException("No customer"));
+
+        if (!vehicle.getCustomer().getId().equals(customer.getId())) {
+            throw new IllegalArgumentException("Vehicle does not belong to the specified customer");
+        }
+
+
+
+    }
+
+}
